@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Euglena Robot View</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #1c241c; }
+    #cam { object-fit: contain; transform: none; }
+    .state { position: fixed; left: 28px; bottom: 28px; z-index: 5; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .state .big { font-size: 26px; letter-spacing: .14em; }
+    .state .small { opacity: .8; }
+    body.hud-off .state { opacity: 0; }
+    .start { position: fixed; right: 22px; bottom: 22px; z-index: 6; font-size: 14px; padding: 14px 26px; }
+    .keys { position: fixed; right: 28px; bottom: 86px; z-index: 5; text-align: right; line-height: 1.9; opacity: 0; pointer-events: none; }
+    body.debug .keys { opacity: .75; }
+    body.hud-off .keys { opacity: 0; }
+    @media (max-width: 720px) { .keys { display: none; } .state { left: 18px; bottom: 18px; } }
+  </style>
+</head>
+<body>
+  <!-- robot's front camera, NOT mirrored: left of the picture = robot's left -->
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="scene"></canvas>
+
+  <header class="hud top">
+    <svg class="star" viewBox="0 0 24 24" aria-label="Euglena"><path d="M12 2v8M12 14v8M4.2 6.5l6.2 4M13.6 13.5l6.2 4M19.8 6.5l-6.2 4M10.4 13.5l-6.2 4" /></svg>
+    <div class="status-col">
+      <div class="status txt clickable" id="camBtn" title="C — switch camera"><span id="dot" class="dot"></span><span id="camState">CAM</span></div>
+      <div class="status txt clickable" id="robotBtn" title="R — connect robot"><span id="robotDot" class="dot"></span><span id="robotState">ROBOT</span></div>
+    </div>
+  </header>
+
+  <div class="state txt">
+    <div class="big" id="act">LOADING HAND MODEL</div>
+    <div class="small" id="info"></div>
+  </div>
+
+  <div class="start txt soft clickable" id="startBtn" title="SPACE">▶  START</div>
+
+  <div class="keys txt">
+    SPACE START/PAUSE · C CAMERA · R ROBOT<br>
+    O RE-ZERO · V ROTATE 180 · D HELP<br>
+    ARROWS DRIVE BY HAND · MOUSE: L = PALM, R = FIST
+  </div>
+
+  <script type="module" src="robot-view.js"></script>
+</body>
+</html>

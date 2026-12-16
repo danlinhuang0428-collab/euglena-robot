@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Euglena Phototaxis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- layer 0: fallback culture-medium backdrop (shown when no camera) -->
+  <div id="fallback" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+  </div>
+
+  <!-- layer 1: live webcam -->
+  <video id="cam" autoplay playsinline muted></video>
+
+  <!-- layer 2: frosted glass (heavier outside the dish, lighter inside) -->
+  <div id="frost-outer" aria-hidden="true"></div>
+  <div id="frost-inner" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- layer 3: medium particles, light, ring, euglena -->
+  <canvas id="scene"></canvas>
+
+  <!-- layer 4: light icons on the ring -->
+  <div id="icons"></div>
+
+  <!-- HUD: bare type only -->
+  <header class="hud top">
+    <svg class="star" viewBox="0 0 24 24" aria-label="Euglena"><path d="M12 2v8M12 14v8M4.2 6.5l6.2 4M13.6 13.5l6.2 4M19.8 6.5l-6.2 4M10.4 13.5l-6.2 4" /></svg>
+    <div class="status-col">
+      <div class="status txt clickable" id="camBtn" title="C — switch camera"><span id="dot" class="dot"></span><span id="camState">CAM</span></div>
+      <div class="status txt clickable" id="robotBtn" title="R — connect robot · SPACE pause · O re-zero"><span id="robotDot" class="dot"></span><span id="robotState">ROBOT</span></div>
+    </div>
+  </header>
+
+  <footer class="hud bottom">
+    <ol class="legend txt">
+      <li class="soft"><sup>01</sup><svg class="ico blue" viewBox="0 0 24 24"><use href="#i-palm" /></svg>OPEN PALM <span class="arrow">—</span> BLUE LIGHT</li>
+      <li class="soft indent"><sup>02</sup><svg class="ico red" viewBox="0 0 24 24"><use href="#i-fist" /></svg>FIST <span class="arrow">—</span> RED LIGHT</li>
+    </ol>
+  </footer>
+
+  <div id="loader" class="loader txt soft">LOADING HAND MODEL</div>
+
+  <!-- START / PAUSE (space). Start = detect hands + this page drives the robot -->
+  <div class="hud start-wrap"><div id="startBtn" class="txt soft clickable" title="SPACE">▶  START</div></div>
+
+  <!-- icon defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-palm" viewBox="0 0 24 24">
+        <path d="M18 11V6a2 2 0 0 0-4 0" />
+        <path d="M14 10V4a2 2 0 0 0-4 0v2" />
+        <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+      </symbol>
+      <symbol id="i-fist" viewBox="0 0 24 24">
+        <path d="M18 11.5V9a2 2 0 0 0-4 0v1.4" />
+        <path d="M14 10V8a2 2 0 0 0-4 0v2" />
+        <path d="M10 9.9V9a2 2 0 0 0-4 0v5" />
+        <path d="M6 14a2 2 0 0 0-4 0" />
+        <path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
